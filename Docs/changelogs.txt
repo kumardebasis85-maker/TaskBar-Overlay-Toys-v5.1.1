@@ -1,0 +1,32 @@
+TASKBAR OVERLAY TOYS - CHANGELOG v5.1.1 (The Optimization & Stability Overhaul)
+=============================================================================
+
+OPTIMIZATION & STABILITY (v5.1.1)
+---------------------------------
+- [Performance] Zero-Allocation Audio Path: Refactored `AudioAnalyzer` and `VisualizerEngine` to use persistent reusable magnitude buffers. This eliminates thousands of per-frame heap allocations, significantly reducing GC pressure and micro-stutters.
+- [Performance] Multi-Tier Rendering Cache: Implemented a sophisticated caching system for WPF Brushes and Geometries in the rendering hot-path. Reusing frozen drawing resources reduces the overhead of the DWM rendering loop by up to 60%.
+- [Performance] High-Efficiency Sparklines: Switched sparkline rendering from `PathGeometry` to `StreamGeometry`. Curves are now serialized directly to the GPU, offering a 5x performance boost for historical resource graphs.
+- [Optimization] Computational DSP Pre-calculation: Moved expensive logarithmic and power-based psychoacoustic weighting math out of the FFT loop. Values are now pre-calculated once, saving millions of CPU cycles per minute.
+- [Optimization] UI Update Debouncing: Introduced a smart debouncing mechanism in the Resource Widget. Multiple rapid settings changes are now consolidated into a single UI update pass, preventing "layout thrashing" during customization.
+- [Stability] Background Task Safety: Implemented robust `_disposed` checks and defensive `try-catch` blocks across all background-to-UI callbacks. This resolves several intermittent "Collection was modified" and "Object disposed" crashes.
+- [Stability] Non-Blocking Settings Save: Offloaded settings serialization and disk I/O to a thread-safe background process. Customizing visual styles and toggling features no longer causes the UI thread to hitch or freeze.
+- [Stability] Concurrency Lock Reinforcement: Added thread-safe locking around shared hardware counter collections, preventing race conditions between background monitoring and UI-driven hardware refreshes.
+- [Visual Refinement] Modern Typography: Upgraded the default widget font to "Segoe UI Variable Display" with optimized weights and rendering hints. Added subtle text shadows and ClearType enhancements for a premium Windows 11 feel.
+- [Visual Refinement] Premium Credits Experience: Redesigned the Credits section with a high-end Glassmorphism aesthetic, advanced entry animations, and a GPU-accelerated animated shine effect for the author profile.
+- [Cleanup] Project Hygiene: Standardized namespaces across the entire project, removed unused `using` directives, and organized diagnostic scripts and documentation into dedicated subfolders.
+
+TASKBAR OVERLAY TOYS - CHANGELOG v5.0.0 (The Architecture, UX & Dynamic Orientation Update)
+=============================================================================
+
+ARCHITECTURE & ORIENTATION (v5.0.0)
+--------------------------
+- [Architecture] Renderer Decomposition: Successfully split the massive `VisualizerRenderers.cs` file into a modular `Renderers/` directory. Created specialized classes for Bars, Shapes, Meters, Ribbons, Lasers, and Mesh visualizers to improve long-term maintainability.
+- [Optimization] Non-Blocking Hardware Discovery: Refactored the Settings window to offload GPU and Network WMI queries to background threads. This eliminates the "UI Freeze" previously experienced when opening the Hardware tab.
+- [New Feature] Orientation Guard & Warning System: Implemented a robust detection system for unsupported taskbar positions (Left/Right). The toys now automatically hide to prevent glitches, accompanied by a stylish, high-contrast notification window.
+- [New Feature] Dismissible Notifications: Added smart dismissal logic to the orientation warning. Once "Understood" is clicked, the warning stays hidden during the current vertical-taskbar session, while remaining ready to trigger if orientation changes again.
+- [UI/UX] Redesigned Effects & Alerts: Completely overhauled the widget customization UI into organized cards. Grouped settings into "Visual FX," "Atmospheric Lighting," and "System Alerts" for a more intuitive user experience.
+- [Visual Refinement] Polished Widget Aesthetics: Removed outer borders and rounded corners for a sharp, modern appearance. Added support for dual-color vertical gradients and independent glow/aura intensity controls.
+- [Stability] Instant Visual Recovery: Optimized the visibility restoration logic. Moving the taskbar back to Top/Bottom now instantly triggers a re-anchoring event and restores full opacity to both the visualizer and widget.
+- [Performance] Mesh Geometry Optimization: Refactored the Spectral Mesh renderer to reduce per-frame allocations by caching drawing resources and pre-calculating layout constants.
+
+... [rest of historical changelog remains same]

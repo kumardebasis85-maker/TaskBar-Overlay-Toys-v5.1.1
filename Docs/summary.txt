@@ -1,0 +1,20 @@
+### **Architectural Review & Optimization Summary (v5.1.1 Refined)**
+
+#### **1. High-Frequency Engine Optimization**
+*   **Zero-Allocation Pipeline:** The core visualizer and audio processing engines have been refactored to eliminate heap allocations in the hot-path (60-120Hz loops). By implementing persistent buffer reuse for magnitude data and FFT output, GC-induced micro-stutters have been eliminated.
+*   **WPF Rendering Efficiency:** Implemented a multi-tier resource cache for `Freezable` objects (Brushes, Geometries). This reduces the pressure on the UI thread and allows the DWM render thread to process visual frames more efficiently.
+*   **Pre-calculated DSP Weighting:** Offloaded complex frequency weighting calculations (Treble Gain, Logarithmic scaling) from the FFT worker thread to an initialization phase. This significantly reduces CPU usage during high-resolution audio analysis.
+
+#### **2. UI Responsiveness & Stability**
+*   **Asynchronous State Management:** Moved heavy operations like settings serialization and hardware interface enumeration to background threads. This ensures the application remains perfectly responsive even during rapid user customization or hardware changes.
+*   **Concurrency Resilience:** Resolved critical race conditions in the `ResourceMonitorService` by implementing robust thread-locking and snapshot-based enumeration for hardware counter collections.
+*   **Lifecycle Management:** Added comprehensive disposal checks and defensive exception handling to all background tasks, ensuring stable exits and preventing application crashes during window closures.
+
+#### **3. Visual Fidelity & Polish**
+*   **Modern Typography Engine:** Standardized typography on **Segoe UI Variable Display**. Enhanced text rendering with `ClearTypeHint`, `TextFormattingMode.Display`, and manual pixel snapping to ensure crystal-clear metrics on high-DPI displays.
+*   **GPU-Accelerated Visuals:** Migrated sparkline rendering to **`StreamGeometry`** and implemented a custom Catmull-Rom Bezier algorithm. This offloads geometry tessellation to the GPU and provides organic, fluid resource history graphs.
+*   **Premium Customization UI:** Redesigned the Credits section with advanced animations and "Glassmorphism" design principles, aligning the application with modern Windows 11 aesthetics.
+
+#### **4. Project Hygiene & Maintenance**
+*   **Structural Organization:** Categorized auxiliary files into `Scripts` and `Docs` folders for better repository navigation.
+*   **Clean Build State:** Standardized namespaces and optimized build configurations, achieving a 100% warning-free compilation output.

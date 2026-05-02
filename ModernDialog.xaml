@@ -1,0 +1,65 @@
+<Window x:Class="TaskBarOverlayToys.ModernDialog"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Confirmation" Height="200" Width="400"
+        WindowStartupLocation="CenterOwner" ResizeMode="NoResize"
+        Background="Transparent" AllowsTransparency="True" WindowStyle="None"
+        ShowInTaskbar="False" Topmost="True">
+    
+    <Border CornerRadius="16" Background="#1A1A1A" BorderThickness="1" BorderBrush="#33FFFFFF">
+        <Grid Margin="25">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+
+            <StackPanel VerticalAlignment="Center">
+                <TextBlock x:Name="MessageText" Text="Want to Fully Exit the App?" 
+                           Foreground="White" FontSize="16" FontWeight="SemiBold" 
+                           TextWrapping="Wrap" HorizontalAlignment="Center"
+                           FontFamily="Segoe UI Variable Display, Bahnschrift"/>
+                <TextBlock Text="This will stop all visualizers and monitoring services." 
+                           Foreground="#88FFFFFF" FontSize="11" Margin="0,8,0,0" 
+                           HorizontalAlignment="Center" FontFamily="Segoe UI Variable Display"/>
+            </StackPanel>
+
+            <Grid Grid.Row="1" Margin="0,20,0,0">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+
+                <Button Content="CANCEL" Click="Cancel_Click" Margin="0,0,10,0" Height="38">
+                    <Button.Template>
+                        <ControlTemplate TargetType="Button">
+                            <Border x:Name="btn" Background="Transparent" BorderThickness="1" BorderBrush="#20FFFFFF" CornerRadius="19">
+                                <TextBlock Text="CANCEL" Foreground="Yellow" FontWeight="Bold" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                            </Border>
+                            <ControlTemplate.Triggers>
+                                <Trigger Property="IsMouseOver" Value="True">
+                                    <Setter TargetName="btn" Property="Background" Value="#10FFFFFF"/>
+                                    <Setter TargetName="btn" Property="BorderBrush" Value="#40FFFFFF"/>
+                                </Trigger>
+                            </ControlTemplate.Triggers>
+                        </ControlTemplate>
+                    </Button.Template>
+                </Button>
+
+                <Button Grid.Column="1" Content="EXIT NOW" Click="Ok_Click" Margin="10,0,0,0" Height="38">
+                    <Button.Template>
+                        <ControlTemplate TargetType="Button">
+                            <Border x:Name="btn" Background="#FF5555" CornerRadius="19">
+                                <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                            </Border>
+                            <ControlTemplate.Triggers>
+                                <Trigger Property="IsMouseOver" Value="True">
+                                    <Setter TargetName="btn" Property="Background" Value="#FF7777"/>
+                                </Trigger>
+                            </ControlTemplate.Triggers>
+                        </ControlTemplate>
+                    </Button.Template>
+                </Button>
+            </Grid>
+        </Grid>
+    </Border>
+</Window>

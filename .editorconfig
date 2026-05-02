@@ -1,0 +1,5 @@
+root = true
+
+[*.cs]
+# IDE0005: Remove unnecessary usings
+dotnet_diagnostic.IDE0005.severity = warning

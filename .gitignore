@@ -1,0 +1,40 @@
+# Visual Studio .gitignore
+# Ignore build artifacts, temporary files, and user-specific settings
+
+# Build results
+[Dd]ebug/
+[Dd]ebugPublic/
+[Rr]elease/
+[Rr]eleasels/
+x64/
+x86/
+[Aa]rm/
+[Aa]rm64/
+bld/
+[Bb]in/
+[Oo]bj/
+[Log]/
+
+# Visual Studio 2015/2017/2019/2022 cache models
+.vs/
+
+# User-specific files
+*.rsuser
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+
+# Roslyn cache directories
+.notes/
+
+# Others
+*.tmp
+*.bak
+*.log
+*.pfx
+*.publishsettings
+
+# Project-specific ignores
+Docs/resume.txt
+Docs/SESSION_SUMMARY_v5.1.1.txt

@@ -1,0 +1,140 @@
+<Window x:Class="TaskBarOverlayToys.ResourceWidgetWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="ResourceWidget" SizeToContent="Width"
+        WindowStyle="None" AllowsTransparency="True" Background="Transparent"
+        Topmost="True" ShowInTaskbar="False" SnapsToDevicePixels="True"
+        UseLayoutRounding="True"
+        TextOptions.TextFormattingMode="Display"
+        TextOptions.TextRenderingMode="ClearType"
+        RenderOptions.ClearTypeHint="Enabled"
+        RenderOptions.BitmapScalingMode="HighQuality"
+        Loaded="Window_Loaded">
+    <Window.Resources>
+        <Style x:Key="MetricLabel" TargetType="TextBlock">
+            <Setter Property="Foreground" Value="#BBBBBB"/>
+            <Setter Property="FontSize" Value="10"/>
+            <Setter Property="FontFamily" Value="Segoe UI Variable Small, Segoe UI, Arial"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="VerticalAlignment" Value="Center"/>
+            <Setter Property="TextOptions.TextFormattingMode" Value="Display"/>
+            <Setter Property="TextOptions.TextRenderingMode" Value="ClearType"/>
+            <Setter Property="Margin" Value="0,0,2,0"/>
+            <Style.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter Property="Foreground" Value="White"/>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+        <Style x:Key="MetricValue" TargetType="TextBlock">
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="FontSize" Value="11"/>
+            <Setter Property="FontWeight" Value="Bold"/>
+            <Setter Property="FontFamily" Value="Segoe UI Variable Display, Segoe UI, Arial"/>
+            <Setter Property="VerticalAlignment" Value="Center"/>
+            <Setter Property="TextOptions.TextFormattingMode" Value="Display"/>
+            <Setter Property="TextOptions.TextRenderingMode" Value="ClearType"/>
+            <Setter Property="Effect">
+                <Setter.Value>
+                    <DropShadowEffect BlurRadius="2" ShadowDepth="1" Opacity="0.6" Color="Black"/>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        <Style x:Key="SparklineStyle" TargetType="Path">
+            <Setter Property="StrokeThickness" Value="1.2"/>
+            <Setter Property="Opacity" Value="0.25"/>
+            <Setter Property="VerticalAlignment" Value="Bottom"/>
+            <Setter Property="Height" Value="14"/>
+            <Setter Property="Stretch" Value="Fill"/>
+        </Style>
+    </Window.Resources>
+    
+    <Grid x:Name="MainGrid">
+        <!-- Liquid Glass Background -->
+        <Border x:Name="GlassBorder" CornerRadius="0" BorderThickness="0" VerticalAlignment="Stretch">
+            <Border.Background>
+                <SolidColorBrush Color="Black" Opacity="0.4"/>
+            </Border.Background>
+            <Border.BorderBrush>
+                <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                    <GradientStop Color="#44FFFFFF" Offset="0"/>
+                    <GradientStop Color="#11FFFFFF" Offset="0.5"/>
+                    <GradientStop Color="#44FFFFFF" Offset="1"/>
+                </LinearGradientBrush>
+            </Border.BorderBrush>
+            <Border.Effect>
+                <DropShadowEffect x:Name="WidgetGlow" BlurRadius="15" ShadowDepth="0" Opacity="0.3" Color="Cyan"/>
+            </Border.Effect>
+
+            <StackPanel x:Name="MainLayout" Orientation="Horizontal" Margin="12,0,15,0" VerticalAlignment="Center">
+                <!-- COLUMN 1: CPU & GPU -->
+                <StackPanel x:Name="CpuGpuGroup" Margin="0,0,10,0" VerticalAlignment="Center">
+                    <Grid x:Name="CpuGrid" MouseLeftButtonDown="Metric_MouseLeftButtonDown" Background="Transparent" ToolTip="Double-click to open Task Manager">
+                        <Path x:Name="CpuSparkline" Style="{StaticResource SparklineStyle}" Stroke="White"/>
+                        <StackPanel x:Name="CpuPanel" Orientation="Horizontal" Height="14">
+                            <TextBlock x:Name="CpuLabel" Text="CPU-" Style="{StaticResource MetricLabel}"/>
+                            <TextBlock x:Name="CpuText" MinWidth="30" Text="0%" Style="{StaticResource MetricValue}"/>
+                        </StackPanel>
+                    </Grid>
+                    <Grid x:Name="GpuGrid" MouseLeftButtonDown="Metric_MouseLeftButtonDown" Background="Transparent">
+                        <Path x:Name="GpuSparkline" Style="{StaticResource SparklineStyle}" Stroke="White"/>
+                        <StackPanel x:Name="GpuPanel" Orientation="Horizontal" Height="14">
+                            <TextBlock x:Name="GpuLabel" Text="GPU-" Style="{StaticResource MetricLabel}"/>
+                            <TextBlock x:Name="GpuText" MinWidth="30" Text="0%" Style="{StaticResource MetricValue}"/>
+                        </StackPanel>
+                    </Grid>
+                </StackPanel>
+
+                <!-- COLUMN 2: RAM & DISK -->
+                <StackPanel x:Name="RamDiskGroup" Margin="0,0,10,0" VerticalAlignment="Center">
+                    <Grid x:Name="RamGrid" MouseLeftButtonDown="Metric_MouseLeftButtonDown" Background="Transparent">
+                        <Path x:Name="RamSparkline" Style="{StaticResource SparklineStyle}" Stroke="White"/>
+                        <StackPanel x:Name="RamPanel" Orientation="Horizontal" Height="14">
+                            <TextBlock x:Name="RamLabel" Text="MEM-" Style="{StaticResource MetricLabel}"/>
+                            <TextBlock x:Name="RamText" MinWidth="32" Text="0%" Style="{StaticResource MetricValue}"/>
+                        </StackPanel>
+                    </Grid>
+                    <Grid x:Name="DiskGrid" MouseLeftButtonDown="Metric_MouseLeftButtonDown" Background="Transparent">
+                        <Path x:Name="DiskSparkline" Style="{StaticResource SparklineStyle}" Stroke="White"/>
+                        <StackPanel x:Name="DiskPanel" Orientation="Horizontal" Height="14">
+                            <TextBlock x:Name="DiskLabel" Text="DISK-" Style="{StaticResource MetricLabel}"/>
+                            <TextBlock x:Name="DiskText" MinWidth="40" Text=" 0 KB/s" Style="{StaticResource MetricValue}"/>
+                        </StackPanel>
+                    </Grid>
+                </StackPanel>
+
+                <!-- COLUMN 3: NET (UP & DL) -->
+                <StackPanel x:Name="NetGroup" VerticalAlignment="Center">
+                    <Grid x:Name="NetUpGrid" MouseLeftButtonDown="Metric_MouseLeftButtonDown" Background="Transparent" ToolTip="Double-click for Network Connections">
+                        <Path x:Name="NetUpSparkline" Style="{StaticResource SparklineStyle}" Stroke="White"/>
+                        <StackPanel x:Name="UpPanel" Orientation="Horizontal" Height="14">
+                            <Grid Width="12" Margin="0,0,2,0">
+                                <Path x:Name="UpLabel" Data="M12,5 L18,11 H14 V19 H10 V11 H6 Z" Fill="White" Width="10" Height="10" Stretch="Uniform" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                            </Grid>
+                            <TextBlock x:Name="UpText" MinWidth="40" Text=" 0 KB/s" Style="{StaticResource MetricValue}"/>
+                        </StackPanel>
+                    </Grid>
+                    <Grid x:Name="NetDlGrid" MouseLeftButtonDown="Metric_MouseLeftButtonDown" Background="Transparent">
+                        <Path x:Name="NetDlSparkline" Style="{StaticResource SparklineStyle}" Stroke="White"/>
+                        <StackPanel x:Name="DlPanel" Orientation="Horizontal" Height="14">
+                            <Grid Width="12" Margin="0,0,2,0">
+                                <Path x:Name="DlLabel" Data="M12,19 L6,13 H10 V5 H14 V13 H18 Z" Fill="White" Width="10" Height="10" Stretch="Uniform" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                            </Grid>
+                            <TextBlock x:Name="DownText" MinWidth="40" Text=" 0 KB/s" Style="{StaticResource MetricValue}"/>
+                        </StackPanel>
+                    </Grid>
+                </StackPanel>
+            </StackPanel>
+        </Border>
+
+        <!-- Edit Mode Overlay -->
+        <Grid x:Name="EditModeOverlay" Visibility="Collapsed" IsHitTestVisible="False">
+            <Rectangle Stroke="Cyan" StrokeThickness="1.5" StrokeDashArray="4 2" Fill="#44888888"/>
+            <TextBlock Text="DRAG" Foreground="White" FontSize="9" FontWeight="Bold" HorizontalAlignment="Center" VerticalAlignment="Center" Opacity="0.8">
+                <TextBlock.Effect>
+                    <DropShadowEffect BlurRadius="4" ShadowDepth="0" Color="Black"/>
+                </TextBlock.Effect>
+            </TextBlock>
+        </Grid>
+    </Grid>
+</Window>
